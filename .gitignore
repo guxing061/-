@@ -1,6 +1,23 @@
-*.i
-*.ii
-*.gpu
-*.ptx
-*.cubin
-*.fatbin
+# Local MySQL runtime and downloaded tools
+.tools/
+var/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Java/Maven build output
+backend/target/
+
+# Frontend dependencies (added in later stages)
+frontend/node_modules/
+frontend/dist/
+frontend/e2e/artifacts/
+
+# Python test bytecode
+__pycache__/
+*.pyc

@@ -1,0 +1,2 @@
+﻿4	4	7	7	11	14	3	3	5	8	11	7	4	5	9
+Columns: user, address, category, product, sku, product_image, cart_item, coupon, user_coupon, orders, order_item, payment, review, stock_log, flyway_version

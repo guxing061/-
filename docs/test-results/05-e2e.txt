@@ -1,0 +1,24 @@
+﻿
+> shopping-frontend@0.1.0 test:e2e
+> node e2e/smoke.mjs
+
+STEP 1: home page
+  cards: 7
+STEP 2: catalog search and detail
+  detail: 无线降噪耳机
+STEP 3: protected route redirects
+STEP 4: register buyer
+  registered: p5e2e7397984041
+STEP 5: add address
+STEP 6: claim coupon
+STEP 7: cart, coupon checkout and payment
+  order: SO20261216000009
+STEP 8: admin pages, charts and shipping
+  /admin/products: 7 rows
+  /admin/categories: 7 rows
+  /admin/coupons: 3 rows
+  /admin/reviews: 4 rows
+  /admin/stock-logs: 6 rows
+STEP 9: buyer confirms delivery, reviews, and respects admin guard
+STEP 10: browser console check
+E2E_RESULT: all browser checks passed

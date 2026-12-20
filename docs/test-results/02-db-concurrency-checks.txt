@@ -1,0 +1,48 @@
+﻿PASS: precondition: SKU 11 has stock 2
+PASS: precondition: user_coupon 1 is unused
+
+== 1. one coupon used by two concurrent orders ==
+PASS: exactly one of two orders using uc_id 1 succeeds
+PASS: the losing order reports an unavailable coupon
+PASS: SKU 3 stock is deducted exactly once
+PASS: coupon remain_count is not changed by redemption
+PASS: exactly one new order references the coupon
+PASS: uc_id 1 is marked used
+
+== 2. last two units bought concurrently ==
+PASS: exactly one of two orders for the final two units succeeds
+PASS: the losing order reports insufficient stock
+PASS: SKU 11 stock is exactly zero, not negative
+PASS: only one order is created
+
+== 3. two concurrent payments for one order ==
+PASS: exactly one payment succeeds
+PASS: the other payment returns a failure
+PASS: only one payment row exists
+PASS: the order is paid
+
+== 4. two concurrent refunds for one paid order ==
+PASS: setup: payment succeeds
+PASS: exactly one refund succeeds
+PASS: the losing request reports an invalid state
+PASS: the order ends in status 6
+PASS: the payment row is marked refunded
+PASS: stock is restored exactly once
+
+== 5. payment racing with buyer cancellation ==
+PASS: status 6: payment followed by an immediate refund
+PASS: status 6: payment is refunded and stock is restored once
+
+== 6. shipping racing with buyer refund ==
+PASS: setup: payment succeeds
+PASS: exactly one of shipping/refund succeeds
+PASS: status 3: shipped, paid, stock remains deducted
+
+== 7. two users claiming the last coupon ==
+PASS: setup: test coupon has one remaining
+PASS: exactly one claim succeeds
+PASS: the other claim reports no remaining quantity
+PASS: remain_count is zero
+PASS: only one user_coupon row is created
+
+RESULT: all 32 concurrency checks passed

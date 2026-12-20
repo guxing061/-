@@ -1,0 +1,99 @@
+﻿
+-- test principals --
+PASS  admin login and role
+PASS  buyer A registration
+PASS  buyer B registration
+
+-- authentication and token handling --
+PASS  no token denies GET /api/auth/me
+PASS  no token denies GET /api/addresses
+PASS  no token denies GET /api/cart
+PASS  no token denies GET /api/orders
+PASS  no token denies GET /api/coupons/my
+PASS  no token denies GET /api/admin/products
+PASS  malformed JWT is rejected
+PASS  tampered JWT signature is rejected
+PASS  public category tree remains public
+PASS  public product detail remains public
+
+-- mass-assignment and role escalation --
+PASS  register payload cannot create an admin account
+PASS  profile update with extra fields is handled
+PASS  profile update cannot change role or username
+
+-- buyer is denied every admin area --
+PASS  buyer denied GET /api/admin/categories
+PASS  buyer denied POST /api/admin/categories
+PASS  buyer denied GET /api/admin/products
+PASS  buyer denied POST /api/admin/products
+PASS  buyer denied PUT /api/admin/products/1/skus/1
+PASS  buyer denied DELETE /api/admin/products/1
+PASS  buyer denied GET /api/admin/coupons
+PASS  buyer denied POST /api/admin/coupons
+PASS  buyer denied PUT /api/admin/coupons/1
+PASS  buyer denied GET /api/admin/orders
+PASS  buyer denied POST /api/admin/orders/1/ship
+PASS  buyer denied GET /api/admin/reviews
+PASS  buyer denied GET /api/admin/stock-logs
+PASS  buyer denied GET /api/admin/reports/top-products
+PASS  buyer denied GET /api/admin/reports/repurchase
+PASS  buyer denied GET /api/admin/reports/sales
+
+-- CORS and security headers --
+PASS  allowed origin preflight succeeds
+PASS  disallowed origin preflight is rejected
+PASS  browser security headers are present
+
+-- SQL-injection style inputs --
+PASS  quoted keyword is safely parameterised
+PASS  unknown sort value is safely ignored
+PASS  quoted login username returns invalid credentials
+
+-- address ownership --
+PASS  buyer A creates an address
+PASS  buyer B creates an address
+PASS  buyer B cannot edit buyer A's address
+PASS  buyer B cannot set buyer A's default address
+PASS  buyer B cannot delete buyer A's address
+PASS  buyer A's address is unchanged after cross-user attempts
+
+-- cart and order ownership --
+PASS  buyer A adds a cart item
+PASS  buyer B cannot modify buyer A's cart
+PASS  buyer B cannot delete buyer A's cart item
+PASS  buyer A's cart is unchanged after cross-user attempts
+PASS  buyer B cannot order with buyer A's address
+PASS  buyer A places an order
+PASS  buyer B cannot read buyer A's order
+PASS  buyer B cannot pay buyer A's order
+PASS  buyer B cannot cancel buyer A's order
+PASS  buyer B cannot confirm buyer A's order
+PASS  buyer B cannot review buyer A's order
+PASS  buyer A's order is unchanged after cross-user attempts
+
+-- coupon ownership --
+PASS  buyer A claims coupon 1
+PASS  buyer B cannot use buyer A's coupon
+PASS  buyer B's order list does not expose buyer A's order
+
+-- admin scope and missing admin endpoints --
+PASS  there is no user-management admin endpoint
+PASS  there is no admin refund endpoint
+
+-- upload validation --
+PASS  seed product starts with two images
+PASS  buyer cannot upload product images
+PASS  unsupported extension is rejected
+PASS  file with invalid magic bytes is rejected
+PASS  extension/content mismatch is rejected
+PASS  multipart upload without a file is rejected with a business error
+PASS  oversize upload is rejected with a JSON error
+PASS  invalid uploads do not create image records
+PASS  traversal-style upload filename is replaced by a generated UUID name
+PASS  cleanup traversal upload
+PASS  three more images can be uploaded to reach five
+PASS  a sixth image is rejected
+PASS  product image count stays at five
+PASS  uploaded images are removed after the test
+
+Permission and security: 75/75 checks passed

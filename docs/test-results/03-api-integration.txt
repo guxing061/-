@@ -1,0 +1,140 @@
+﻿
+-- health and API documentation --
+PASS  actuator health is UP
+PASS  OpenAPI document is public and contains the business paths
+
+-- authentication and profile --
+PASS  admin login
+PASS  seed buyer login
+PASS  register new buyer
+PASS  update profile phone
+PASS  change password
+PASS  old password is rejected after password change
+PASS  login with new password
+PASS  duplicate registered username is rejected
+PASS  register second buyer for stopped-coupon check
+PASS  buyer cannot access an admin endpoint
+
+-- public catalog --
+PASS  two-level category tree includes the new snack leaf
+PASS  top-level category filter includes child leaf products
+PASS  keyword search
+PASS  price ascending sort
+PASS  product detail contains SKUs and two seed images
+PASS  load product 2 for order checks
+PASS  SKU 3 is available for ordering
+PASS  SKU 8 is available for orders
+PASS  unknown product returns 404
+PASS  seed image is served from /uploads
+
+-- addresses --
+PASS  create first address is default
+PASS  create second address
+PASS  set default address
+PASS  update address
+PASS  delete address
+PASS  remaining address becomes the default
+PASS  invalid address phone is rejected
+
+-- coupons and stopped receiving rule --
+PASS  load coupon 1 from admin list
+PASS  coupon 1 is available to a new buyer
+PASS  claim coupon 1
+PASS  duplicate claim is rejected
+PASS  available coupon marks the claimed coupon
+PASS  my coupons contains the unused claimed coupon
+PASS  admin stops receiving coupon 1
+PASS  claimed coupon core threshold cannot be changed
+PASS  stopped coupon is hidden from the claiming center
+PASS  already claimed coupon remains usable while receiving is stopped
+PASS  other buyer cannot claim a stopped coupon
+
+-- cart and order lifecycle with coupon --
+PASS  add cart item
+PASS  adding the same SKU accumulates quantity
+PASS  update cart quantity
+PASS  cart quantity above stock is rejected
+PASS  rejected quantity does not change cart
+PASS  place order with coupon and expected payable amount
+PASS  ordered cart item is removed
+PASS  order detail stores address, item and coupon snapshots
+PASS  simulated payment succeeds
+PASS  duplicate payment is rejected
+PASS  cannot confirm an unshipped order
+PASS  admin can filter orders by number and status
+PASS  admin order detail includes the buyer
+PASS  admin ships the order
+PASS  buyer confirms receipt
+PASS  buyer creates a review
+PASS  duplicate review is rejected
+PASS  review of a SKU not in the order is rejected
+PASS  product review count increases after review
+PASS  order item is marked reviewed
+PASS  buyer order list can filter by completed status
+PASS  used coupon is marked used
+PASS  admin review list is available
+PASS  admin restores receiving coupon 1
+
+-- cancellation and coupon return --
+PASS  claim coupon 2 for the cancellation check
+PASS  place an order for cancellation
+PASS  cancel a pending order
+PASS  cancelled order returns the coupon
+PASS  cancelled order returns stock
+
+-- paid refund and cart clear --
+PASS  pay an order for refund
+PASS  buyer refunds a paid unshipped order
+PASS  refund returns stock
+PASS  a refunded order cannot be shipped
+PASS  add an item before clearing cart
+PASS  clear the cart
+
+-- admin category, product, SKU and image management --
+PASS  create a second-level category
+PASS  update category
+PASS  third-level category is rejected
+PASS  product directly under a top-level category is rejected
+PASS  create a product with initial SKUs
+PASS  category with a product cannot be deleted
+PASS  admin product list supports keyword and status filtering
+PASS  admin product detail
+PASS  add SKU
+PASS  delete an unreferenced SKU
+PASS  update product basic information
+PASS  upload first image
+PASS  upload second image
+PASS  get product image list
+PASS  set primary image
+PASS  delete a non-primary image
+PASS  delete the last image
+PASS  product with order history cannot be deleted
+PASS  delete an orderless product
+PASS  delete an empty category
+
+-- stock, admin coupon, review and report endpoints --
+PASS  update an existing SKU stock
+PASS  SKU stock update writes a stock log
+PASS  admin creates a coupon
+PASS  admin updates an unclaimed coupon
+PASS  admin deletes an unclaimed coupon
+PASS  claimed coupon cannot be deleted
+PASS  top products report is sorted by units
+PASS  repurchase report is available
+PASS  sales report by day
+PASS  sales report by month
+PASS  invalid report granularity is rejected
+PASS  admin stock log list
+PASS  admin review list
+
+-- cross-user read check --
+PASS  another buyer cannot read an order
+
+-- malformed request handling --
+PASS  non-numeric product id returns a unified 400
+PASS  non-numeric page returns a unified 400
+PASS  non-numeric admin filter returns a unified 400
+PASS  unsupported content type returns a unified 415
+PASS  invalid JSON returns a unified 400
+
+API integration: 114/114 checks passed
